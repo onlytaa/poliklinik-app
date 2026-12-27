@@ -1,4 +1,3 @@
-
 <x-layouts.app title="Edit Obat">
 
     {{-- Header --}}
@@ -74,7 +73,30 @@
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
+{{-- Stok --}}
+<div>
+    <label for="stok"
+           class="block text-sm font-semibold text-slate-700 mb-1">
+        Stok <span class="text-red-500">*</span>
+    </label>
 
+    <input type="number"
+           id="stok"
+           name="stok"
+           value="{{ old('stok', $obat->stok) }}"
+           placeholder="Masukkan jumlah stok obat..."
+           min="0"
+           max="4294967295"
+           step="1"
+           class="w-full border-2 border-slate-300 rounded-lg p-2
+                  focus:border-primary focus:outline-none
+                  @error('stok') border-red-500 @enderror"
+           required>
+
+    @error('stok')
+        <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+    @enderror
+</div>
                     {{-- Harga --}}
                     <div>
                         <label for="harga"

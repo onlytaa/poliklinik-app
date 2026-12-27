@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Pasien;
 
 use App\Http\Controllers\Controller;
 use App\Models\DaftarPoli;
+use Carbon\Carbon;
 use App\Models\JadwalPeriksa;
 use App\Models\Poli;
 use Illuminate\Http\Request;
@@ -33,7 +34,8 @@ class PoliController extends Controller
         $request->validate([
             'id_poli' => 'required|exists:poli,id',
             'id_jadwal' => 'required|exists:jadwal_periksa,id',
-            'keluhan' => 'nullable|string',
+            'tanggal_jadwal' => 'required|date|after_or_equal:today',
+            'keluhan' => 'required|string',
             'id_pasien' => 'required|exists:users,id',
         ]);
 
@@ -51,15 +53,29 @@ class PoliController extends Controller
                 ])
                 ->withInput();
         }
+        $hariPilihan = Carbon::parse($request->tanggal_jadwal)
+            ->locale('id')
+            ->isoFormat('dddd');
 
-        $jumlahSudahDaftar = DaftarPoli::where(
+        if ($hariPilihan !== $jadwal->hari) {
+            return back()
+                ->withErrors([
+                    'tanggal_jadwal' => 'Tanggal harus sesuai dengan hari praktik dokter.'
+                ])
+                ->withInput();
+}
+         $jumlahSudahDaftar = DaftarPoli::where(
             'id_jadwal',
             $request->id_jadwal
-        )->count();
+        )->whereDate(
+            'tanggal_jadwal',
+            $request->tanggal_jadwal
+        )->max('no_antrian') ?? 0;
 
         DaftarPoli::create([
             'id_pasien' => Auth::id(),
             'id_jadwal' => $request->id_jadwal,
+            'tanggal_jadwal' => $request->tanggal_jadwal,
             'keluhan' => $request->keluhan,
             'no_antrian' => $jumlahSudahDaftar + 1,
         ]);

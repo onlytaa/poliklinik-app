@@ -1,34 +1,48 @@
 
 <x-layouts.app title="Data Obat">
 
-    {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
-        <div>
-            <h2 class="text-2xl font-bold text-slate-800">
-                Data Obat
-            </h2>
-            <p class="text-sm text-slate-500 mt-1">
-                Kelola data obat klinik.
-            </p>
-        </div>
+{{-- Header --}}
+<div class="flex items-center justify-between mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-slate-800">
+            Data Obat
+        </h2>
+        <p class="text-sm text-slate-500 mt-1">
+            Kelola data obat klinik.
+        </p>
+    </div>
 
+    <div class="flex items-center gap-3">
+
+        {{-- Export Excel --}}
+        <a href="{{ route('obat.export.excel') }}"
+           class="inline-flex items-center gap-2 px-5 py-2.5
+                  bg-green-600 hover:bg-green-700
+                  text-white rounded-xl text-sm font-semibold transition">
+            <i class="fas fa-file-excel text-sm"></i>
+            Export Excel
+        </a>
+
+        {{-- Export PDF --}}
+        <a href="{{ route('obat.export.pdf') }}"
+           class="inline-flex items-center gap-2 px-5 py-2.5
+                  bg-red-600 hover:bg-red-700
+                  text-white rounded-xl text-sm font-semibold transition">
+            <i class="fas fa-file-pdf text-sm"></i>
+            Export PDF
+        </a>
+
+        {{-- Tambah Obat --}}
         <a href="{{ route('obat.create') }}"
            class="inline-flex items-center gap-2 px-5 py-2.5
                   bg-primary hover:bg-primary/90
-                  text-white text-sm font-semibold
-                  rounded-xl transition">
-            <i class="fas fa-plus text-xs"></i>
+                  text-white rounded-xl text-sm font-semibold transition">
+            <i class="fas fa-plus text-sm"></i>
             Tambah Obat
         </a>
-    </div>
 
-    {{-- Notifikasi Berhasil --}}
-    @if (session('success'))
-        <div class="alert alert-success mb-6 rounded-xl">
-            <i class="fas fa-check-circle"></i>
-            <span>{{ session('success') }}</span>
-        </div>
-    @endif
+    </div>
+</div>
 
     {{-- Card --}}
     <div class="card bg-base-100 shadow-md rounded-2xl border border-slate-200">
@@ -37,16 +51,17 @@
             <div class="overflow-x-auto">
                 <table class="table w-full">
 
-                    {{-- Table Head --}}
-                    <thead class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wider">
-                        <tr>
-                            <th class="px-6 py-4">No.</th>
-                            <th class="px-6 py-4">Nama Obat</th>
-                            <th class="px-6 py-4">Kemasan</th>
-                            <th class="px-6 py-4">Harga</th>
-                            <th class="px-6 py-4 text-right">Aksi</th>
-                        </tr>
-                    </thead>
+        {{-- Table Head --}}
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wider">
+            <tr>
+                <th class="px-6 py-4">No.</th>
+                <th class="px-6 py-4">Nama Obat</th>
+                <th class="px-6 py-4">Kemasan</th>
+                <th class="px-6 py-4">Stok</th>
+                <th class="px-6 py-4">Harga</th>
+                <th class="px-6 py-4 text-right">Aksi</th>
+            </tr>
+        </thead>
 
                     {{-- Table Body --}}
                     <tbody class="text-sm text-slate-700">
@@ -63,6 +78,11 @@
 
                                 <td class="px-6 py-4 text-slate-600">
                                     {{ $item->kemasan }}
+                                </td>
+
+                                {{-- Stok --}}
+                                <td class="px-6 py-4 text-slate-600">
+                                    {{ $item->stok }}
                                 </td>
 
                                 <td class="px-6 py-4 text-slate-600">
@@ -105,8 +125,8 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5"
-                                    class="text-center py-12 text-slate-400">
+                                <td colspan="6"
+                                     class="text-center py-12 text-slate-400">
                                     <i class="fas fa-pills text-3xl mb-3 block"></i>
                                     Belum ada data obat.
                                 </td>

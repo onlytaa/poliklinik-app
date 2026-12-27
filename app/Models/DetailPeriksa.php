@@ -9,9 +9,11 @@ class DetailPeriksa extends Model
     protected $table = 'detail_periksa';
 
     protected $fillable = [
-        'id_periksa',
-        'id_obat'
-    ];
+    'id_periksa',
+    'id_obat',
+    'jumlah',
+    'harga_satuan',
+];
 
     public function periksa()
     {

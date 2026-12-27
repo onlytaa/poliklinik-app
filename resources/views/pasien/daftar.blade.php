@@ -80,14 +80,40 @@
                             </select>
                         </div>
 
-                        {{-- Keluhan --}}
-                        <div class="mb-6">
-                            <label class="font-semibold block mb-1">
-                                Keluhan
+                        {{-- Tanggal Jadwal --}}
+                        <div class="mb-4">
+                            <label for="tanggalJadwal" class="font-semibold block mb-1">
+                                Tanggal Jadwal
                             </label>
-                            <textarea name="keluhan" rows="3" class="w-full border-2 rounded-lg p-2"
-                                placeholder="Tulis keluhan anda..."></textarea>
+
+                            <input
+                                type="date"
+                                name="tanggal_jadwal"
+                                id="tanggalJadwal"
+                                value="{{ old('tanggal_jadwal') }}"
+                                min="{{ now()->toDateString() }}"
+                                class="w-full border-2 rounded-lg p-2"
+                                required
+                            >
                         </div>
+
+{{-- Keluhan --}}
+<div class="mb-6">
+    <label class="font-semibold block mb-1">
+        Keluhan <span class="text-red-500">*</span>
+    </label>
+
+    <textarea name="keluhan" rows="3"
+        class="w-full border-2 rounded-lg p-2"
+        placeholder="Tulis keluhan anda..."
+        required>{{ old('keluhan') }}</textarea>
+
+    @error('keluhan')
+        <p class="text-red-500 text-sm mt-1">
+            {{ $message }}
+        </p>
+    @enderror
+</div>
 
                         <div class="flex justify-end">
                             <button type="submit"

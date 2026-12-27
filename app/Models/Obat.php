@@ -8,12 +8,12 @@ class Obat extends Model
 {
     protected $table = 'obat';
 
-    protected $fillable = [
-        'nama_obat',
-        'kemasan',
-        'harga',
-    ];
-
+protected $fillable = [
+    'nama_obat',
+    'kemasan',
+    'stok',
+    'harga',
+];
     public function detailPeriksas()
     {
         return $this->hasMany(DetailPeriksa::class, 'id_obat');
